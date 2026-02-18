@@ -63,7 +63,6 @@ def toggle():
     return redirect(url_for("index"))
 
 
-
 @app.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
