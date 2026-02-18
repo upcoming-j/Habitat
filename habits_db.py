@@ -1,0 +1,26 @@
+from peewee import *
+from datetime import date
+
+habits = []
+
+db = SqliteDatabase('habits.sqlite')
+
+class BaseModel(Model):
+    class Meta:
+        database = db
+
+
+class HabitStatus(BaseModel):
+    habit_name = CharField()
+    date = DateField()
+    done = BooleanField(default=False)
+
+    class Meta:
+        indexes = (
+            (('habit_name', 'date'), True),
+        )
+
+
+def init_db():
+    db.connect()
+    db.create_tables([HabitStatus])

@@ -1,0 +1,82 @@
+from flask import Flask, request, redirect, flash, render_template, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime, timedelta
+from habits_db import *
+from peewee import *
+
+
+app = Flask(__name__)
+app.secret_key = 'cookies'
+day = datetime.today().weekday()
+
+
+
+@app.route("/")
+def index():
+    t = datetime.today()
+
+    habit_list = HabitStatus.select(HabitStatus.habit_name).distinct()
+    days = HabitStatus.select(HabitStatus.date).distinct().order_by(HabitStatus.date)
+
+    data = {}
+
+    for habit in habit_list:
+
+        days_status = {}
+
+        for day in HabitStatus.get_or_none(
+            HabitStatus.date).where(HabitStatus.habit_name == habit):
+
+            for status in HabitStatus.get_or_none(
+                HabitStatus.date).where(HabitStatus.habit_name == habit):
+
+                days_status[day] = status
+
+        data[habit] = days_status
+
+    return render_template("index.html", habit_data=data, today=t, days=days)
+
+
+@app.route('/office', methods=['GET', 'POST'])
+def office():
+    return render_template('office.html')
+
+
+@app.route('/profile', methods=['GET', 'POST'])
+def profile():
+    return render_template('profile.html')
+
+
+@app.route("/toggle", methods=["POST"])
+def toggle():
+    habit_id = request.form["habit_info"]
+    day_id = request.form["day_id"]
+
+    status = HabitStatus.get(
+        HabitStatus.habit == habit_id,
+        HabitStatus.day == day_id
+    )
+
+    status.done = not status.done
+    status.save()
+
+    return redirect(url_for("index"))
+
+
+
+@app.route('/add', methods=['GET', 'POST'])
+def add():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        habit_exists = HabitStatus.select().where(HabitStatus.habit_name == name).exists()
+
+        if habit_exists:
+            HabitStatus.create(habit_name=name, date=datetime.today, done=False)
+            return redirect(url_for("index"))
+
+        else:
+            flash('This habit already exists!')
+
+    return render_template('add.html')
+
+app.run(debug=True, port=5001)
