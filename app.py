@@ -22,7 +22,11 @@ def current_user():
 def index():
     t = datetime.today()
 
-    habit_list = HabitStatus.select(HabitStatus.habit_name).distinct()
+    user = current_user()
+    if user is None:
+        return redirect(url_for("login"))
+
+    habit_list = HabitStatus.select(HabitStatus.habit_name).where(HabitStatus.user == user).distinct()
     days = HabitStatus.select(HabitStatus.date).distinct().order_by(HabitStatus.date)
 
     data = {}
