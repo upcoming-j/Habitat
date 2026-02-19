@@ -91,6 +91,7 @@ def add():
 def delete(habit):
     HabitStatus.delete().where(HabitStatus.habit_name == habit)
     flash('Habit deleted!')
+    return redirect(url_for("index"))
 
 
 @app.route('/register', methods=['GET', 'POST'])
