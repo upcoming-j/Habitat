@@ -60,10 +60,13 @@ def toggle():
     habit_date = request.form["habit_info"][1]
     habit_done = request.form["habit_info"][2]
 
-    status = HabitStatus.get(
-        HabitStatus.habit_name == habit_name,
-        HabitStatus.date == habit_date,
-        HabitStatus.done == habit_done
+    real_date = datetime.fromisoformat(habit_date).date()
+
+    status, created = HabitStatus.get_or_create(
+        user=current_user(),
+        habit_name=habit_name,
+        date=real_date,
+        defaults={"done": True}
     )
 
     status.done = not status.done
