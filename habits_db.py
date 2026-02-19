@@ -16,6 +16,7 @@ class User(BaseModel):
 
 
 class HabitStatus(BaseModel):
+    user = ForeignKeyField(User, backref='habits')
     habit_name = CharField()
     date = DateField()
     done = BooleanField(default=False)
