@@ -20,7 +20,8 @@ def current_user():
 
 @app.route("/")
 def index():
-    t = datetime.today()
+    if not is_logged():
+        return redirect(url_for("login"))
 
     user = current_user()
     if user is None:
