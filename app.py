@@ -10,6 +10,13 @@ app.secret_key = 'cookies'
 day = datetime.today().weekday()
 
 
+def is_logged():
+    return 'username' in session
+
+
+def current_user():
+    return HabitStatus.get_or_none(HabitStatus.user == session['user'])
+
 
 @app.route("/")
 def index():
