@@ -3,21 +3,73 @@
 {%block title%}Your Profile{%endblock%}
 
 {%block content%}
+    <br>
+    <h1 class="text-center">Your profile</h1>
+    <br>
+    <table class="table text-center">
+        <tbody>
+            <tr>
+                <th>
+                    <h4>Username</h4>
+                </th>
+                <th>
+                    <h4>{{username.username}}</h4>
+                </th>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <h2 class="table text-center">Your Habits Statistics</h2>
+
+    <br>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>
+                    <h4>Habit</h4>
+                </th>
+                <th>
+                    <h4>Days done</h4>
+                </th>
+                <th>
+                    <h4>Days missed</h4>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for habit, values in stats.items() %}
+                <tr>
+                    <th>
+                        {{habit}}
+                    </th>
+                    <th>
+                        {{values.done}}
+                    </th>
+                    <th>
+                        {{values.missed}}
+                    </th>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
 
     <div class="container d-flex justify-content-center align-items-center">
-        <h1>Your Profile</h1>
-
-        <div class="card p-4 shadow-lg w-50 text-center">
-            <h3>Username:</h3>
-            <h4>{{}}
-        </div>
-
         <div class="card">
                 <div class="card-body">
                     <h5 class="card-title">Log out</h5>
                     <p class="card-text">If you want to enter Habitat from another account, or you just need to exit it – use this button.</p>
                     <a href="{{url_for('login')}}" class="btn btn-primary btn-red">Log out</a>
                 </div>
+        </div>
     </div>
+
+    <br>
+
+    <p class="text-center">Credits to ChatGPT.</p>
+
 
 {%endblock%}

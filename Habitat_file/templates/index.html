@@ -23,50 +23,51 @@
 
 <br>
 
-<table class="table text-center">
+<table class="table ">
     <thead>
         <tr>
+            <th></th>
             <th>Habit</th>
-            <th>M</th>
-            <th>T</th>
-            <th>W</th>
-            <th>T</th>
-            <th>F</th>
-            <th>S</th>
-            <th>S</th>
-            <th>Days done</th>
+            <th>{{last_7_days[0]}}</th>
+            <th>{{last_7_days[1]}}</th>
+            <th>{{last_7_days[2]}}</th>
+            <th>{{last_7_days[3]}}</th>
+            <th>{{last_7_days[4]}}</th>
+            <th>{{last_7_days[5]}}</th>
+            <th>{{last_7_days[6]}}</th>
             <th>Delete</th>
         </tr>
     </thead>
 
     <tbody>
-        {% for habit in data.keys() %}
+        {% for habit, day_status in data.items() %}
             <tr>
+                <td></td>
                 <td>{{ habit }}</td>
 
-                {% for day, done in data[habit].items().sort(reverse=True, key=day)[:7] %}
+                {% for day in last_7_days %}
                     <td>
                         <form method="POST" action="{{ url_for('toggle') }}">
-                            <div class="form-check">
-                                <input class="form-check-input" name="habit_info" type="checkbox" value="{{habit}}"
+                            <div class="form-check center">
+                                <input class="form-check-input" name="habit_name" onchange="this.form.submit()" type="checkbox" value="{{habit}}"
 
-                                       {% if done and day == today %}
-                                           checked
-                                       {% elif done and day != today %}
-                                           checked disabled
-                                       {% elif done and day != today %}
-                                           disabled
-                                       {% endif %}>
+                                    {% if day in data[habit].keys() and data[habit][day] %}
+                                        checked
+                                    {% endif %}>
 
-                                <input type="hidden" name="habit_info" value={{day}}>
-                                <input type="hidden" name="habit_info" value={{done}}>
+                                <input type="hidden" name="habit_date" value="{{day}}">
+                                <input type="hidden" name="habit_done" value="{{day_status[day]}}">
                             </div>
                         </form>
                     </td>
                 {% endfor %}
 
                 <td>
-                    <a href="{{ url_for('delete', habit=habit_name) }}">Delete habit</a>
+                    <form action="{{ url_for('delete', habit=habit) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Delete habit
+                        </button>
+                    </form>
                 </td>
             </tr>
         {% endfor %}
@@ -78,5 +79,9 @@
         + Add a new habit
     </a>
 </div>
+
+<br>
+
+<p class="text-center">Credits to ChatGPT.</p>
 
 {%endblock%}

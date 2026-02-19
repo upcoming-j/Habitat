@@ -29,4 +29,4 @@ class HabitStatus(BaseModel):
 
 def init_db():
     db.connect()
-    db.create_tables([HabitStatus])
+    db.create_tables([HabitStatus, User])
