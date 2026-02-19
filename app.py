@@ -46,12 +46,7 @@ def index():
 
         data[habit] = days_status
 
-    return render_template("index.html", habit_data=data, today=t, days=days)
-
-
-@app.route('/office', methods=['GET', 'POST'])
-def office():
-    return render_template('office.html')
+    return render_template("index.html", habit_data=data, today=datetime.today, days=days)
 
 
 @app.route('/profile', methods=['GET', 'POST'])
