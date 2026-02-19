@@ -54,8 +54,9 @@ def toggle():
     habit_done = request.form["habit_info"][2]
 
     status = HabitStatus.get(
-        HabitStatus.habit == habit_id,
-        HabitStatus.day == day_id
+        HabitStatus.habit_name == habit_name,
+        HabitStatus.date == habit_date,
+        HabitStatus.done == habit_done
     )
 
     status.done = not status.done
