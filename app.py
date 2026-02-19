@@ -49,8 +49,9 @@ def profile():
 
 @app.route("/toggle", methods=["POST"])
 def toggle():
-    habit_id = request.form["habit_info"]
-    day_id = request.form["day_id"]
+    habit_name = request.form["habit_info"][0]
+    habit_date = request.form["habit_info"][1]
+    habit_done = request.form["habit_info"][2]
 
     status = HabitStatus.get(
         HabitStatus.habit == habit_id,
