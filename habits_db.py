@@ -10,6 +10,11 @@ class BaseModel(Model):
         database = db
 
 
+class User(BaseModel):
+    username = CharField(unique=True)
+    password = CharField()
+
+
 class HabitStatus(BaseModel):
     habit_name = CharField()
     date = DateField()
