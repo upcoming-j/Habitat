@@ -1,0 +1,34 @@
+{% extends base.html %}
+
+{% block title %}Register{% endblock %}
+
+{%block content%}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh; min-width: 80vw;">
+
+    <div class="card p-4 shadow-lg w-50 text-center">
+        <h2 class="mb-4">Register your Habitat</h2>
+
+        <form method="POST">
+            <div class="mb-3">
+                <input type="text" name="username" class="form-control text-center" placeholder="Username">
+            </div>
+
+            <div class="mb-3">
+                <input type="text" name="password" class="form-control text-center" placeholder="Password">
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-lg w-100">
+                Register
+            </button>
+
+            <br>
+
+            <a href="{{url_for('login')}}">Already have an acount? Log in</a>
+        </form>
+    </div>
+
+</div>
+
+
+{%endblock%}

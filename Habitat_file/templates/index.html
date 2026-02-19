@@ -9,6 +9,20 @@
   <h1 class="mb-3">Your Habits</h1>
 </div>
 
+<br>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<br>
+
 <table class="table text-center">
     <thead>
         <tr>
@@ -21,7 +35,6 @@
             <th>S</th>
             <th>S</th>
             <th>Days done</th>
-            <th>Edit</th>
             <th>Delete</th>
         </tr>
     </thead>
@@ -31,7 +44,7 @@
             <tr>
                 <td>{{ habit }}</td>
 
-                {% for day, done in data[habit].items() %}
+                {% for day, done in data[habit].items().sort(reverse=True, key=day)[:7] %}
                     <td>
                         <form method="POST" action="{{ url_for('toggle') }}">
                             <div class="form-check">
@@ -51,10 +64,6 @@
                         </form>
                     </td>
                 {% endfor %}
-
-                <td>
-                    <a href="{{ url_for('edit', habit=habit_name) }}">Edit habit</a>
-                </td>
 
                 <td>
                     <a href="{{ url_for('delete', habit=habit_name) }}">Delete habit</a>

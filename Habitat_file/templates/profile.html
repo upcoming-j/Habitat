@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{%block title%}Your Profile{%endblock%}
+
+{%block content%}
+
+    <div class="container d-flex justify-content-center align-items-center">
+        <h1>Your Profile</h1>
+
+        <div class="card p-4 shadow-lg w-50 text-center">
+            <h3>Username:</h3>
+            <h4>{{}}
+        </div>
+
+        <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Log out</h5>
+                    <p class="card-text">If you want to enter Habitat from another account, or you just need to exit it – use this button.</p>
+                    <a href="{{url_for('login')}}" class="btn btn-primary btn-red">Log out</a>
+                </div>
+    </div>
+
+{%endblock%}
