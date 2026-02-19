@@ -78,4 +78,43 @@ def add():
 
     return render_template('add.html')
 
+@app.route('/delete', methods=['GET', 'POST'])
+def delete(habit):
+    HabitStatus.delete().where(HabitStatus.habit_name == habit)
+    flash('Habit deleted!')
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == "POST":
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        if HabitStatus.select(HabitStatus.user).where(HabitStatus.user == username).exists():
+            flash('Username already exists!')
+            return render_template('register.html')
+
+        else:
+            HabitStatus.create(username=username, password=generate_password_hash(password))
+            flash('User account created!')
+            return redirect(url_for('login'))
+
+    return render_template('register.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == "POST":
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        if User.select(User.username, User.password).where(User.username == username, User.password == check_password_hash(User.password, password)).exists():
+            session['user'] = username
+            flash('Login successful!')
+
+        else:
+            flash('Invalid username or password!')
+            return redirect(url_for('login'))
+
+    return render_template('login.html')
+
 app.run(debug=True, port=5001)
