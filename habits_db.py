@@ -23,7 +23,7 @@ class HabitStatus(BaseModel):
 
     class Meta:
         indexes = (
-            (('habit_name', 'date'), True),
+            (('user', 'habit_name', 'date'), True),
         )
 
 
